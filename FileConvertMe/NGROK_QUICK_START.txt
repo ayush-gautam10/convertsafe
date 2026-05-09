@@ -1,0 +1,259 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                          NGROK QUICK START GUIDE                               ║
+║                   Expose localhost:5000 to the Internet                         ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+✅ NGROK INSTALLED: C:\Users\admin\ngrok\ngrok.exe
+✅ VERSION: 3.39.1
+
+
+════════════════════════════════════════════════════════════════════════════════
+                              THE 2-MINUTE SETUP
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Make sure Flask is running
+─────────────────────────────────────────────────────────────────────────────
+
+Open PowerShell Terminal 1:
+```
+python convertsafe_production.py
+```
+
+Wait for: "Running on http://127.0.0.1:5000"
+
+
+STEP 2: Start ngrok tunnel
+─────────────────────────────────────────────────────────────────────────────
+
+Open PowerShell Terminal 2:
+```
+& "$env:USERPROFILE\ngrok\ngrok.exe" http 5000
+```
+
+OR (if you ran setup-ngrok.ps1):
+```
+ngrok http 5000
+```
+
+
+STEP 3: Copy your public URL
+─────────────────────────────────────────────────────────────────────────────
+
+You'll see:
+```
+Forwarding   https://abcd-1234-5678.ngrok.io -> http://localhost:5000
+```
+
+Copy: https://abcd-1234-5678.ngrok.io
+
+
+STEP 4: Share with anyone!
+─────────────────────────────────────────────────────────────────────────────
+
+Send them: https://abcd-1234-5678.ngrok.io
+
+They can:
+- Upload files
+- Convert them
+- Download results
+- Test on mobile
+- Test webhooks (Razorpay, Stripe, etc.)
+
+
+════════════════════════════════════════════════════════════════════════════════
+                              COMMON COMMANDS
+════════════════════════════════════════════════════════════════════════════════
+
+# Full path (works right now)
+& "$env:USERPROFILE\ngrok\ngrok.exe" http 5000
+
+# Short form (after running setup-ngrok.ps1)
+ngrok http 5000
+
+# Different port
+ngrok http 3000
+
+# With custom subdomain (Pro feature)
+ngrok http --subdomain=convertsafe 5000
+
+# View version
+ngrok --version
+
+# View help
+ngrok --help
+
+
+════════════════════════════════════════════════════════════════════════════════
+                              REAL-TIME DASHBOARD
+════════════════════════════════════════════════════════════════════════════════
+
+While ngrok is running, view requests and debug:
+
+http://127.0.0.1:4040
+
+Shows:
+✓ All HTTP requests
+✓ Request headers
+✓ Request body
+✓ Response body
+✓ Latency
+✓ Status codes
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            USEFUL SCENARIOS
+════════════════════════════════════════════════════════════════════════════════
+
+SCENARIO 1: Share with a tester
+────────────────────────────
+Terminal 1: python convertsafe_production.py
+Terminal 2: ngrok http 5000
+Message tester: https://abcd-1234-5678.ngrok.io
+They test on any device
+You see requests in ngrok dashboard
+
+
+SCENARIO 2: Test on mobile
+────────────────────────────
+Terminal 1: python convertsafe_production.py
+Terminal 2: ngrok http 5000
+Phone browser: https://abcd-1234-5678.ngrok.io
+Upload file
+Test on real device
+
+
+SCENARIO 3: Test payment webhooks
+────────────────────────────────
+Terminal 1: python convertsafe_production.py
+Terminal 2: ngrok http 5000
+Razorpay webhook URL: https://abcd-1234-5678.ngrok.io/api/payment/webhook
+Make test payment
+See request in ngrok dashboard (127.0.0.1:4040)
+Debug locally
+
+
+════════════════════════════════════════════════════════════════════════════════
+                        SETUP PERMANENT PATH ACCESS
+════════════════════════════════════════════════════════════════════════════════
+
+Option A: Run setup script (RECOMMENDED)
+────────────────────────────────────────
+cd d:\FileConvertMe
+.\setup-ngrok.ps1
+# Close and reopen PowerShell
+ngrok http 5000  # Now works!
+
+
+Option B: Manual PATH setup
+────────────────────────────
+[Environment]::SetEnvironmentVariable(
+    "Path",
+    $env:Path + ";$env:USERPROFILE\ngrok",
+    [EnvironmentVariableTarget]::User
+)
+# Close and reopen PowerShell
+ngrok http 5000  # Now works!
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            IMPORTANT NOTES
+════════════════════════════════════════════════════════════════════════════════
+
+✓ WHAT ngrok DOES:
+  - Creates a secure tunnel to localhost
+  - Gives you a public HTTPS URL
+  - Works anywhere (any network, any device)
+  - Shows all requests in real-time
+  - Perfect for testing and development
+
+✗ WHAT ngrok IS NOT:
+  - Not for production (use Firebase instead)
+  - Not permanent (URL changes on restart)
+  - Not for sensitive data without proper security
+  - Not for high-traffic sites (limited connections)
+
+⚠ SECURITY:
+  - URL is somewhat random (hard to guess)
+  - Only share with trusted people
+  - ngrok is temporary (stops when you stop it)
+  - For production: use Firebase Hosting + Cloud Run
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          TROUBLESHOOTING
+════════════════════════════════════════════════════════════════════════════════
+
+"ngrok.exe not found"
+→ Use full path: & "$env:USERPROFILE\ngrok\ngrok.exe" http 5000
+→ Or run: .\setup-ngrok.ps1
+
+"Address already in use"
+→ Flask port 5000 is still locked
+→ Find process: netstat -ano | findstr :5000
+→ Kill it: taskkill /PID <PID> /F
+→ Restart Flask
+
+"Connection refused"
+→ Flask server not running
+→ Check: curl http://localhost:5000/api/health
+→ Should return JSON
+
+"Too many connections"
+→ Hit rate limit (20 requests/min free)
+→ Wait 1 minute
+→ Or create ngrok account for higher limits
+
+
+════════════════════════════════════════════════════════════════════════════════
+                        NEXT STEPS AFTER TESTING
+════════════════════════════════════════════════════════════════════════════════
+
+After testing locally with ngrok:
+
+1. PRODUCTION DEPLOYMENT
+   See: FIREBASE_DEPLOYMENT_GUIDE.md
+   Deploy to Firebase Hosting + Cloud Run (free, permanent)
+
+2. PAYMENT INTEGRATION
+   See: PRODUCTION_MONETIZATION.md
+   Test webhooks with ngrok before deploying
+
+3. MONITORING
+   Use ngrok dashboard while testing
+   Switch to Cloud Console when deployed
+
+
+════════════════════════════════════════════════════════════════════════════════
+                        QUICK REFERENCE COMMANDS
+════════════════════════════════════════════════════════════════════════════════
+
+# Setup PATH once
+.\setup-ngrok.ps1
+
+# Start tunnel
+ngrok http 5000
+
+# View dashboard
+# Open: http://127.0.0.1:4040
+
+# Check version
+ngrok --version
+
+# Stop tunnel
+# Press Ctrl+C in terminal
+
+# View help
+ngrok --help
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                    🚀 YOU'RE READY TO SHARE YOUR APP!
+
+              Run Step 1-4 above and share your public URL.
+                    Testing starts immediately! 🎉
+
+════════════════════════════════════════════════════════════════════════════════
+
+For detailed guide, see: NGROK_SETUP.md
+For production deployment, see: FIREBASE_DEPLOYMENT_GUIDE.md

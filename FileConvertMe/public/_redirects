@@ -1,0 +1,5 @@
+# Route API calls to Railway backend
+/api/* https://YOUR-RAILWAY-DOMAIN.railway.app/:splat 200
+
+# Route all other requests to index.html (SPA)
+/* /index.html 200

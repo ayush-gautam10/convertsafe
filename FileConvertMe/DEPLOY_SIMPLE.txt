@@ -1,0 +1,91 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    CONVERTSAFE DEPLOYMENT - SIMPLE VERSION
+═══════════════════════════════════════════════════════════════════════════════
+
+
+STEP 1: GIT PUSH (5 minutes)
+───────────────────────────────────────────────────────────────────────────────
+
+Run in PowerShell:
+
+git add .
+git commit -m "Deploy to production"
+git push origin main
+
+
+STEP 2: RAILWAY BACKEND (15 minutes)
+───────────────────────────────────────────────────────────────────────────────
+
+1. Go to: https://railway.app
+2. Sign up (GitHub)
+3. Click: New Project → Deploy from GitHub
+4. Select: convertsafe repo
+5. Wait for deploy (green checkmark)
+6. Copy the URL (looks like: https://xxxx.railway.app)
+7. Save it
+
+
+STEP 3: CLOUDFLARE PAGES FRONTEND (10 minutes)
+───────────────────────────────────────────────────────────────────────────────
+
+1. Go to: https://pages.cloudflare.com
+2. Sign up (GitHub)
+3. Click: Create a project → Connect Git
+4. Select: convertsafe repo
+5. Build output directory: public (IMPORTANT!)
+6. Deploy
+7. Copy the URL (looks like: https://xxxx.pages.dev)
+8. Save it
+
+
+STEP 4: CONNECT THEM (5 minutes)
+───────────────────────────────────────────────────────────────────────────────
+
+Edit: public/_redirects
+
+Replace this line:
+  /api/* https://YOUR-RAILWAY-DOMAIN.railway.app/:splat 200
+
+With your ACTUAL Railway URL from Step 2:
+  /api/* https://xxxx.railway.app/:splat 200
+
+Save the file.
+
+
+STEP 5: DEPLOY AGAIN (5 minutes)
+───────────────────────────────────────────────────────────────────────────────
+
+Run in PowerShell:
+
+git add public/_redirects
+git commit -m "Update Railway URL"
+git push origin main
+
+Wait 1 minute for Cloudflare to redeploy.
+
+
+STEP 6: TEST IT (5 minutes)
+───────────────────────────────────────────────────────────────────────────────
+
+1. Open your Cloudflare URL in browser (from Step 3)
+2. Upload a file
+3. Click Convert
+4. Download the file
+
+If it works → YOU'RE DONE! 🎉
+
+If not → Check your Railway URL is correct in public/_redirects
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              THAT'S IT!
+═══════════════════════════════════════════════════════════════════════════════
+
+Your app is now live on:
+  https://xxxx.pages.dev (frontend)
+  https://xxxx.railway.app (backend)
+
+Cost: $0/month
+Uptime: 24/7
+
+Done!

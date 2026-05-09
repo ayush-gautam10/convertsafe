@@ -1,0 +1,174 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                      NGROK AUTHENTICATION REQUIRED                              ║
+║                    Setup Your Free ngrok Account (2 minutes)                    ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+✅ ngrok is installed
+⚠️ Needs free account authorization
+
+
+════════════════════════════════════════════════════════════════════════════════
+                      STEP-BY-STEP (2 minutes)
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Sign up (1 minute)
+───────────────────────────────────────────────────────────────────────────────
+1. Open: https://dashboard.ngrok.com/signup
+2. Sign up with:
+   • Email address
+   • Password
+3. Click "Sign up"
+
+
+STEP 2: Get Your Auth Token (30 seconds)
+───────────────────────────────────────────────────────────────────────────────
+1. Open: https://dashboard.ngrok.com/get-started/your-authtoken
+2. You'll see a long string like:
+   ngrok config add-authtoken 1a2b3c4d5e6f7g8h9i0j
+3. Copy the whole command
+
+
+STEP 3: Install Auth Token (30 seconds)
+───────────────────────────────────────────────────────────────────────────────
+In PowerShell, paste and run:
+   ngrok config add-authtoken 1a2b3c4d5e6f7g8h9i0j
+   (Replace with your actual token from Step 2)
+
+
+STEP 4: Done! Now use ngrok
+───────────────────────────────────────────────────────────────────────────────
+   ngrok http 5000
+
+
+════════════════════════════════════════════════════════════════════════════════
+                      DETAILED INSTRUCTIONS
+════════════════════════════════════════════════════════════════════════════════
+
+1️⃣ CREATE FREE ACCOUNT
+
+   • Go to: https://dashboard.ngrok.com/signup
+   
+   • Fill in:
+     Email: your-email@gmail.com
+     Password: (strong password)
+   
+   • Click "Sign up"
+   
+   • Verify email (check inbox)
+   
+   ✅ Account created!
+
+
+2️⃣ GET AUTHENTICATION TOKEN
+
+   • Go to: https://dashboard.ngrok.com/get-started/your-authtoken
+   
+   • You'll see a complete command:
+     "ngrok config add-authtoken 1a2b3c4d5e6f7g8h9i0j_abcdefghijk"
+   
+   • This is your personal auth token (keep it private!)
+   
+   ✅ Token copied!
+
+
+3️⃣ CONFIGURE NGROK
+
+   In PowerShell, run:
+   
+   ngrok config add-authtoken 1a2b3c4d5e6f7g8h9i0j_abcdefghijk
+   
+   Replace "1a2b3c4d5e6f7g8h9i0j_abcdefghijk" with YOUR token from Step 2
+   
+   ✅ Token saved!
+
+
+4️⃣ TEST NGROK
+
+   In PowerShell, run:
+   
+   ngrok http 5000
+   
+   You should see:
+   ✓ Session Status: online
+   ✓ Forwarding: https://abc-123-def.ngrok.io -> http://localhost:5000
+   
+   ✅ ngrok is ready!
+
+
+════════════════════════════════════════════════════════════════════════════════
+                      COPY-PASTE QUICK GUIDE
+════════════════════════════════════════════════════════════════════════════════
+
+1. Sign up: https://dashboard.ngrok.com/signup
+   
+2. Get token: https://dashboard.ngrok.com/get-started/your-authtoken
+   
+3. Copy the command shown on that page (starts with "ngrok config add-authtoken")
+   
+4. Paste in PowerShell:
+   ngrok config add-authtoken YOUR_TOKEN_HERE
+   
+5. Run ngrok:
+   ngrok http 5000
+
+
+════════════════════════════════════════════════════════════════════════════════
+                      WHAT YOU'LL GET
+════════════════════════════════════════════════════════════════════════════════
+
+After setup, running "ngrok http 5000" gives you:
+
+Session Status                    online
+Account                          your-email@gmail.com
+Version                          3.39.1
+Region                           United States (us)
+
+Forwarding                        https://abcd-1234-5678.ngrok.io -> http://localhost:5000
+Forwarding                        http://abcd-1234-5678.ngrok.io -> http://localhost:5000
+
+Web Interface                     http://127.0.0.1:4040
+
+
+════════════════════════════════════════════════════════════════════════════════
+                      FREE ACCOUNT INCLUDES
+════════════════════════════════════════════════════════════════════════════════
+
+✅ Unlimited tunnels
+✅ 40 connections/minute
+✅ 2 GB transfer/month
+✅ 8 hours online time/day
+✅ HTTPS traffic
+✅ Custom HTTP headers
+✅ Web interface dashboard
+
+
+════════════════════════════════════════════════════════════════════════════════
+                      AFTER AUTHENTICATION
+════════════════════════════════════════════════════════════════════════════════
+
+Once token is configured, you can:
+
+1. Start ngrok anytime:
+   ngrok http 5000
+
+2. Share public URL:
+   https://abcd-1234-5678.ngrok.io
+
+3. Monitor requests:
+   http://127.0.0.1:4040
+
+4. Use for testing:
+   • Share with testers
+   • Test payment webhooks
+   • Test on mobile devices
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                    🚀 READY TO START?
+
+          Follow the 4 steps above (takes 2 minutes)
+         Then run: ngrok http 5000 in PowerShell
+            Your app will be publicly accessible!
+
+════════════════════════════════════════════════════════════════════════════════

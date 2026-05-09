@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<document>
+  <line number="1">Hello World
+</line>
+  <line number="2">This is a test document
+</line>
+  <line number="3">Line 3 test data
+</line>
+  <line number="4">Final line of test file</line>
+</document>
